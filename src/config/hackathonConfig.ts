@@ -72,6 +72,8 @@ export interface HackathonTrack {
   code: HackathonTrackCode;
   status: TbaStatus;
   title: string;
+  previewTitle: string;
+  previewCopy: string;
   shortTeaser: string;
   description: string;
   accentToken: TrackAccentToken;
@@ -211,6 +213,8 @@ export const hackathonConfig: HackathonConfig = {
       code: '01',
       status: 'TBA',
       title: 'Track 01 — Revealing Soon',
+      previewTitle: 'Software innovation',
+      previewCopy: 'Take a problem you see every day and build software that makes the task easier. Show the difference in a live demo.',
       shortTeaser: 'Frontier software challenge unlocking with the official theme drop.',
       description:
         'Full problem scope, evaluation rubric, and partner prompts for Track 01 will unlock right here when Birendra IT Club publishes the official track brief.',
@@ -224,6 +228,8 @@ export const hackathonConfig: HackathonConfig = {
       code: '02',
       status: 'TBA',
       title: 'Track 02 — Revealing Soon',
+      previewTitle: 'Systems & automation',
+      previewCopy: 'Find a repetitive workflow, automate part of it and show how much time or effort a working prototype could save.',
       shortTeaser: 'Applied systems & automation challenge preparing for launch.',
       description:
         'Designed for builders tackling high-leverage technical workflows. Official problem prompts and dataset details will appear here upon reveal.',
@@ -237,6 +243,8 @@ export const hackathonConfig: HackathonConfig = {
       code: '03',
       status: 'TBA',
       title: 'Track 03 — Revealing Soon',
+      previewTitle: 'Community & public services',
+      previewCopy: 'Build an accessible tool for people using a local service, from finding the right campus office to reporting a community issue.',
       shortTeaser: 'Civic, community, and public-impact challenge under curation.',
       description:
         'Focused on accessible tools that serve citizens, campuses, and local ecosystems across Nepal. Full track brief drops soon.',
@@ -250,6 +258,8 @@ export const hackathonConfig: HackathonConfig = {
       code: '04',
       status: 'TBA',
       title: 'Track 04 — Revealing Soon',
+      previewTitle: 'Trust & resilience',
+      previewCopy: 'Design a system that protects user data or keeps an essential service available when connectivity fails.',
       shortTeaser: 'Trust, resilience, and digital infrastructure challenge in review.',
       description:
         'Exploring dependable engineering, security, and scalable architecture. Detailed prompts and mentor office hours will be announced soon.',
@@ -263,6 +273,8 @@ export const hackathonConfig: HackathonConfig = {
       code: '05',
       status: 'TBA',
       title: 'Track 05 — Revealing Soon',
+      previewTitle: 'Connected products',
+      previewCopy: 'Connect tools, platforms or devices so a user can complete a task across them without entering the same information twice.',
       shortTeaser: 'Connected products & developer ecosystem challenge coming shortly.',
       description:
         'Built for teams shipping clean user experiences, APIs, and cross-platform tools. Track requirements will unlock ahead of shortlisting.',
@@ -276,6 +288,8 @@ export const hackathonConfig: HackathonConfig = {
       code: '06',
       status: 'TBA',
       title: 'Track 06 — Revealing Soon',
+      previewTitle: 'Open innovation',
+      previewCopy: 'Bring an original idea that crosses categories. Show who needs it, how your approach works and what you learned by testing it.',
       shortTeaser: 'Open innovation wildcard track — details dropping soon.',
       description:
         'A flexible canvas for ambitious ideas that bridge disciplines or introduce bold original prototypes. Full guidelines reveal soon.',
@@ -311,7 +325,7 @@ export const hackathonConfig: HackathonConfig = {
   prizes: {
     status: 'TBA',
     totalPoolLabel: 'Prize Pool Revealing Soon',
-    note: 'Cash awards, sponsor bounties, mentorship fellowships, and recognition certificates are being finalized. Exact amounts will unlock before the track drop.',
+    note: 'We’re finalizing cash awards, sponsor prizes, mentorship fellowships and certificates. Award amounts will be announced before the track briefs.',
     tiers: [
       {
         id: 'grand-winner',
@@ -478,51 +492,51 @@ export const hackathonConfig: HackathonConfig = {
   faqs: [
     {
       id: 'faq-eligibility',
-      question: 'Who is eligible to participate in UDGAM National Level Hackathon?',
+      question: 'Who can take part?',
       answer:
-        'Students and builders enrolled in colleges or universities across Nepal are welcome to apply. Cross-college teams are also encouraged as long as all members meet the team size and verification guidelines shared upon confirmation.',
+        'Students enrolled at colleges or universities across Nepal can apply. You can team up with students from other colleges.',
     },
     {
       id: 'faq-team-size',
-      question: 'What is the allowed team size?',
+      question: 'How many people can join a team?',
       answer:
-        'Each squad must have 2 to 4 members, including one designated Team Leader. Solo registrations and teams larger than 4 members are not accepted in this edition.',
+        'Each team needs 2 to 4 students, including one team leader. We cannot accept individual registrations.',
     },
     {
       id: 'faq-tba-items',
-      question: 'Why are the theme, tracks, venue, and exact dates marked TBA?',
+      question: 'When will you announce the theme and dates?',
       answer:
-        'Early registration is open so ambitious teams can secure their spot ahead of the rush. Birendra IT Club is finalizing partner problem statements and Chitwan venue logistics—every TBA section will unlock simultaneously on this site and via email alerts.',
+        'Birendra IT Club is finalizing the briefs and venue. We’ll post the details here and email registered teams and subscribers.',
     },
     {
       id: 'faq-track-selection',
-      question: 'How do I choose a track during registration if tracks are still TBA?',
+      question: 'Do we need to choose a track now?',
       answer:
-        'Simply keep the default "Decide Later / TBA" option when submitting your team. Once the 6 official tracks are announced, registered teams will be notified with instructions to lock in or update their preferred track.',
+        'You can register without choosing a track. We’ll email you instructions when the official briefs are available.',
     },
     {
       id: 'faq-notify-alerts',
-      question: 'How will I get notified when the theme, tracks, or venue are revealed?',
+      question: 'How do I get announcements?',
       answer:
-        'Registered team members and anyone who signs up in the "Notify Me" section receive direct email updates as soon as Theme, Tracks, Venue, and Dates flip from TBA to Announced. You can also follow @birendra_it_club on Instagram.',
+        'Select “Get updates” to sign up by email. You can also follow @birendra_it_club on Instagram.',
     },
     {
       id: 'faq-registration-edits',
-      question: 'Can we update our team details or swap a member after registering?',
+      question: 'Can we change a team member after registering?',
       answer:
-        'Yes. Before the final shortlist lock, your Team Leader can email udgamhackathon@gmail.com with your registered team name and requested changes, and our organizing desk will help verify and update your roster.',
+        'Yes. Before shortlisting closes, the team leader can email udgamhackathon@gmail.com with the registered team name and the changes.',
     },
     {
       id: 'faq-location',
       question: 'Where will the hackathon take place?',
       answer:
-        'UDGAM is hosted in Chitwan, Nepal, organized by Birendra IT Club of Birendra Multiple Campus. The exact auditorium/venue address and travel notes will be published on the Venue section as soon as finalized.',
+        'Birendra IT Club of Birendra Multiple Campus is hosting UDGAM in Chitwan, Nepal. The exact venue and travel instructions will follow.',
     },
     {
       id: 'faq-contact',
-      question: 'How can we contact Birendra IT Club for queries or sponsorships?',
+      question: 'How can I contact the organizers?',
       answer:
-        'Write to us anytime at udgamhackathon@gmail.com for participant queries, campus outreach, or sponsorship inquiries, or message @birendra_it_club on Instagram.',
+        'Email udgamhackathon@gmail.com about participation, campus outreach or sponsorships. You can also message @birendra_it_club on Instagram.',
     },
   ],
 };

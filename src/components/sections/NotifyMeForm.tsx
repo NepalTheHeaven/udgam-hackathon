@@ -5,9 +5,7 @@ import { clsx } from 'clsx';
 import { AlertCircle, Bell, CheckCircle2, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import {
-  getRevealStatusSummary,
   hackathonConfig,
-  isTba,
 } from '@/config/hackathonConfig';
 
 interface SubscribeApiSuccess {
@@ -24,8 +22,7 @@ interface SubscribeApiError {
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function NotifyMeForm() {
-  const { event, tracks } = hackathonConfig;
-  const revealStatus = getRevealStatusSummary();
+  const { event } = hackathonConfig;
   const baseId = useId();
   const emailInputRef = useRef<HTMLInputElement>(null);
 
@@ -147,68 +144,22 @@ export function NotifyMeForm() {
     }
   };
 
-  const revealTopics = [
-    {
-      label: 'Theme',
-      status: revealStatus.theme,
-    },
-    {
-      label: `${tracks.length} Tracks`,
-      status: revealStatus.tracks,
-    },
-    {
-      label: 'Venue and dates',
-      status:
-        isTba(revealStatus.venue) || isTba(revealStatus.dates)
-          ? ('TBA' as const)
-          : ('ANNOUNCED' as const),
-    },
-  ];
-
   const showEmailError = Boolean((emailTouched || submitAttempted) && emailError);
 
   return (
     <section
       id="notify"
       aria-labelledby="notify-heading"
-      className="border-y border-[var(--color-rule)] bg-[var(--color-accent)] py-16 text-[var(--color-accent-ink)] lg:py-24"
     >
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+      <div>
         <div className="sr-only" aria-live="polite" aria-atomic="true">
           {liveAnnouncement}
         </div>
 
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="min-w-0 lg:col-span-6">
-            <h2
-              id="notify-heading"
-              className="font-display min-w-0 break-words text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.02] text-[var(--color-accent-ink)] text-balance"
-            >
-              Notify Me When Details Publish
-            </h2>
-
-            <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-[var(--color-accent-ink)]">
-              Not ready to register a squad yet? Leave your email and{' '}
-              {event.organizer} will alert you as soon as the central theme,{' '}
-              {tracks.length} problem tracks, and Chitwan venue schedule go live.
-            </p>
-
-            <ul
-              aria-label="Upcoming announcement topics"
-              className="mt-6 flex flex-wrap gap-2.5"
-            >
-              {revealTopics.map((topic) => (
-                <li
-                  key={topic.label}
-                  className="border border-[var(--color-accent-ink)]/50 px-3 py-1.5 text-xs font-semibold text-[var(--color-accent-ink)]"
-                >
-                  {topic.label}: {topic.status}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="min-w-0 lg:col-span-6">
+        <div>
+          <h2 id="notify-heading">Get updates</h2>
+          {!confirmedState && <p className="dialog-note">{event.organizer} will email you the theme, track briefs, venue and dates as they’re announced.</p>}
+          <div className="min-w-0">
             {confirmedState ? (
               <div
                 role="status"
@@ -222,7 +173,7 @@ export function NotifyMeForm() {
                   <div className="min-w-0 flex-1">
                     <p className="text-base font-semibold text-[var(--color-ink)]">
                       {confirmedState.alreadySubscribed
-                        ? 'Already on the reveal list'
+                        ? 'Already subscribed'
                         : 'Reveal alert activated'}
                     </p>
                     <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-ink-2)]">
@@ -269,7 +220,7 @@ export function NotifyMeForm() {
                   </div>
                 ) : null}
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4">
                   <div className="flex flex-col gap-1.5">
                     <label
                       htmlFor={`${baseId}-full-name`}

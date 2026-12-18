@@ -1,7 +1,6 @@
-import { ScrollProgressBar } from '@/components/motion/ScrollProgressBar';
+import './landing.css';
 import { Navbar } from '@/components/layout/Navbar';
 import { Hero } from '@/components/sections/Hero';
-import { About } from '@/components/sections/About';
 import { ThemeBanner } from '@/components/sections/ThemeBanner';
 import { VenueNotice } from '@/components/sections/VenueNotice';
 import { TracksGrid } from '@/components/sections/TracksGrid';
@@ -12,28 +11,29 @@ import { RegistrationForm } from '@/components/sections/RegistrationForm';
 import { NotifyMeForm } from '@/components/sections/NotifyMeForm';
 import { FAQ } from '@/components/sections/FAQ';
 import { Footer } from '@/components/sections/Footer';
+import { EventDialog } from '@/components/sections/EventDialog';
+import { hackathonConfig, isAnnounced } from '@/config/hackathonConfig';
 
 export default function Home() {
+  const { theme, venue, dates, prizes, sponsors } = hackathonConfig;
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--color-paper)] text-[var(--color-ink-2)]">
-      <ScrollProgressBar />
-      <Navbar />
-
-      <main id="main-content" className="flex-1">
-        <Hero />
-        <About />
-        <ThemeBanner />
-        <VenueNotice />
-        <TracksGrid />
-        <Timeline />
-        <Prizes />
-        <Sponsors />
-        <RegistrationForm />
-        <NotifyMeForm />
-        <FAQ />
-      </main>
-
-      <Footer />
-    </div>
+    <>
+      <div className="landing">
+        <Navbar />
+        <main id="main-content">
+          <Hero />
+          {isAnnounced(theme.status) && <ThemeBanner />}
+          {(isAnnounced(venue.status) || isAnnounced(dates.status)) && <VenueNotice />}
+          <TracksGrid />
+          <Timeline />
+          {isAnnounced(prizes.status) && <Prizes />}
+          {isAnnounced(sponsors.status) && <Sponsors />}
+          <FAQ />
+        </main>
+        <Footer />
+      </div>
+      <EventDialog target="register"><RegistrationForm /></EventDialog>
+      <EventDialog target="notify"><NotifyMeForm /></EventDialog>
+    </>
   );
 }

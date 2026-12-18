@@ -285,7 +285,7 @@ export function RegistrationForm() {
     const uid = `member-${nextUidRef.current++}`;
     const nextMembers = [...members, createEmptyMember(uid, false)];
     setMembers(nextMembers);
-    setLiveAnnouncement(`Added Member ${nextMembers.length} to squad.`);
+    setLiveAnnouncement(`Added Member ${nextMembers.length} to team.`);
   };
 
   const handleRemoveMember = (index: number) => {
@@ -298,7 +298,7 @@ export function RegistrationForm() {
     } else {
       setErrors({});
     }
-    setLiveAnnouncement(`Removed Member ${index + 1} from squad.`);
+    setLiveAnnouncement(`Removed Member ${index + 1} from team.`);
   };
 
   const focusFieldByKey = (fieldKey: string) => {
@@ -399,6 +399,7 @@ export function RegistrationForm() {
         members: payload.members,
       };
       setReceipt(confirmedReceipt);
+      requestAnimationFrame(() => document.getElementById('register-heading')?.closest('dialog')?.scrollTo({ top: 0 }));
       setLiveAnnouncement(
         `Team ${confirmedReceipt.teamName} registered successfully.`,
       );
@@ -440,81 +441,23 @@ export function RegistrationForm() {
   const collegeNameError = getFieldError('collegeName');
   const trackError = getFieldError('trackPreference');
 
-  const deskSteps = [
-    {
-      num: '01',
-      title: 'Squad details',
-      detail: 'Team name, college or campus, and initial track preference.',
-    },
-    {
-      num: '02',
-      title: `Roster (${registration.minTeamSize} to ${registration.maxTeamSize} builders)`,
-      detail:
-        'Member 1 serves as Team Leader; each member needs a unique email.',
-    },
-    {
-      num: '03',
-      title: 'Review and receipt',
-      detail: 'Instant confirmation ID issued upon valid submission.',
-    },
-  ];
-
   return (
     <section
       id="register"
       aria-labelledby="register-heading"
-      className="py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+      <div>
         <div className="sr-only" aria-live="polite" aria-atomic="true">
           {liveAnnouncement}
         </div>
 
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left 4 cols: Editorial registration brief */}
-          <div className="min-w-0 border-t-4 border-[var(--color-ink)] pt-6 lg:sticky lg:top-24 lg:col-span-4">
-            <h2
-              id="register-heading"
-              className="font-display min-w-0 break-words text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.02] text-[var(--color-ink)] text-balance"
-            >
-              Register Your Squad
-            </h2>
-
-            <p className="mt-4 max-w-[55ch] text-base leading-relaxed text-[var(--color-ink-2)]">
-              {registration.participantNote}
-            </p>
-
-            <ol className="mt-8 divide-y divide-[var(--color-rule)] border-y border-[var(--color-rule)]">
-              {deskSteps.map((step) => (
-                <li key={step.num} className="py-4">
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-display text-xl tabular-nums text-[var(--color-muted)]">
-                      {step.num}
-                    </span>
-                    <span className="text-sm font-semibold text-[var(--color-ink)]">
-                      {step.title}
-                    </span>
-                  </div>
-                  <p className="mt-1 pl-8 text-sm leading-relaxed text-[var(--color-ink-2)]">
-                    {step.detail}
-                  </p>
-                </li>
-              ))}
-            </ol>
-
-            <p className="mt-6 text-sm leading-relaxed text-[var(--color-muted)]">
-              Roster edits before shortlisting:{' '}
-              <a
-                href={`mailto:${event.email}`}
-                className="font-medium text-[var(--color-ink)] underline decoration-[var(--color-rule)] underline-offset-4 transition-colors duration-150 hover:decoration-[var(--color-accent-text)]"
-              >
-                {event.email}
-              </a>
-            </p>
-          </div>
-
-          {/* Right 8 cols: Structured registration desk */}
-          <div className="min-w-0 border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-6 sm:p-8 lg:col-span-8 lg:p-10">
+        <div>
+          <h2 id="register-heading">{receipt ? "Team registered" : "Register your team"}</h2>
+          {!receipt && <p className="dialog-note">
+            {registration.minTeamSize} to {registration.maxTeamSize} students, including the team leader. Use a different email for each member.
+            {trackOptions.length === 1 && " You’ll choose a track after the briefs are announced."}
+          </p>}
+          <div className="min-w-0">
             {receipt ? (
               <div
                 className="border-t-4 border-[var(--color-ink)] bg-[var(--color-paper)] p-6 sm:p-8"
@@ -572,7 +515,7 @@ export function RegistrationForm() {
 
                 <div className="mt-6">
                   <h4 className="text-sm font-semibold text-[var(--color-ink)]">
-                    Squad roster ({receipt.members.length} members)
+                    Team roster ({receipt.members.length} members)
                   </h4>
                   <ul className="mt-3 divide-y divide-[var(--color-rule)] border-y border-[var(--color-rule)]">
                     {receipt.members.map((member) => (
@@ -645,14 +588,14 @@ export function RegistrationForm() {
                   </div>
                 ) : null}
 
-                {/* Part 01: Squad Details */}
+                {/* Part 01: Team details */}
                 <div className="space-y-5">
                   <div className="flex items-baseline gap-3 border-b border-[var(--color-rule)] pb-3">
                     <span className="font-display text-2xl tabular-nums text-[var(--color-muted)]">
                       01
                     </span>
                     <h3 className="font-display text-2xl leading-[1.06] text-[var(--color-ink)]">
-                      Squad Details
+                      Team details
                     </h3>
                   </div>
 
@@ -709,7 +652,7 @@ export function RegistrationForm() {
                         htmlFor={`${baseId}-college-name`}
                         className="text-sm font-semibold text-[var(--color-ink)]"
                       >
-                        College or institution *
+                        Team leader’s college *
                       </label>
                       <input
                         id={`${baseId}-college-name`}
@@ -755,7 +698,7 @@ export function RegistrationForm() {
                     </div>
                   </div>
 
-                  <div className="flex flex-col gap-1.5">
+                  <div hidden={trackOptions.length === 1} className="flex flex-col gap-1.5">
                     <label
                       htmlFor={`${baseId}-track-preference`}
                       className="text-sm font-semibold text-[var(--color-ink)]"
@@ -766,7 +709,7 @@ export function RegistrationForm() {
                       id={`${baseId}-track-hint`}
                       className="text-xs text-[var(--color-muted)]"
                     >
-                      Tracks are TBA. Keep &ldquo;{registration.defaultTrackOption}&rdquo; to decide after reveal.
+                      Choose an announced track or keep &ldquo;{registration.defaultTrackOption}&rdquo;.
                     </span>
                     <select
                       id={`${baseId}-track-preference`}
@@ -812,7 +755,7 @@ export function RegistrationForm() {
                   </div>
                 </div>
 
-                {/* Part 02: Team Roster */}
+                {/* Part 02: Team roster */}
                 <div className="space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-rule)] pb-3">
                     <div className="flex items-baseline gap-3">
@@ -820,7 +763,7 @@ export function RegistrationForm() {
                         02
                       </span>
                       <h3 className="font-display text-2xl leading-[1.06] text-[var(--color-ink)]">
-                        Team Roster ({members.length}/{registration.maxTeamSize})
+                        Team roster ({members.length}/{registration.maxTeamSize})
                       </h3>
                     </div>
 
@@ -1107,13 +1050,13 @@ export function RegistrationForm() {
                       03
                     </span>
                     <h3 className="font-display text-2xl leading-[1.06] text-[var(--color-ink)]">
-                      Review and Submit
+                      Review and submit
                     </h3>
                   </div>
 
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <p className="max-w-[52ch] text-sm leading-relaxed text-[var(--color-ink-2)]">
-                      Submitting {members.length} builders under track{' '}
+                      {members.length} team members · Track preference{' '}
                       <span className="font-semibold text-[var(--color-ink)]">
                         {trackPreference}
                       </span>
