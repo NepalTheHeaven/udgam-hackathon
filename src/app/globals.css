@@ -1,0 +1,283 @@
+/* Hallmark · manifesto · editorial · redesign: full · hero: settled · job: attend */
+/* Critique · Replaces dark SaaS pill-badge/4-card slop with Anton/Public Sans broadsheet manifesto & Hairline isometric figures */
+/* Hallmark · pre-emit critique: P5 H5 E5 S4 R5 V5 · weakest: S, event details are TBA so specificity anchors on Birendra IT Club Chitwan and live Hairline isometric figures */
+/* Hallmark · waive 38iii · single accent word NATIONAL in hero h1 only · manifesto places fighting vermilion on one hero word while every other heading stays monochrome */
+/* Hallmark · waive 55b · single-line nowrap Anton lockup spans never wrap at 320px · display headline lockup stacks three single-line spans at tight broadsheet leading */
+
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+
+  --color-paper: oklch(13% 0.01 60);
+  --color-paper-2: oklch(17% 0.011 60);
+  --color-paper-3: oklch(22% 0.012 60);
+  --color-ink: oklch(95% 0.014 85);
+  --color-ink-2: oklch(84% 0.012 80);
+  --color-muted: oklch(64% 0.016 65);
+  --color-rule: oklch(31% 0.014 60);
+  --color-accent: oklch(56% 0.228 28);
+  --color-accent-deep: oklch(49% 0.2 28);
+  --color-accent-text: oklch(64% 0.22 28);
+  --color-accent-ink: oklch(98.5% 0.004 90);
+  --color-focus: oklch(64% 0.22 28);
+
+  --radius-card: 0;
+  --radius-pill: 0;
+  --rule-hair: 1px;
+  --rule-bar: 4px;
+  --shadow-card: none;
+  --tracking-display: 0.004em;
+  --display-weight: 400;
+  --lh-tight: 0.92;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-press: 140ms;
+  --duration-ui: 180ms;
+
+  --hairline-ink: var(--color-ink);
+  --hairline-lo: var(--color-muted);
+  --hairline-mid: var(--color-muted);
+  --hairline-edge: var(--color-ink-2);
+  --hairline-hi: var(--color-accent-text);
+  --hairline-plate: var(--color-paper);
+  --hairline-stroke: 1.05;
+
+  accent-color: var(--color-accent);
+  scrollbar-color: var(--color-rule) var(--color-paper);
+}
+
+@theme inline {
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-sans: var(--font-body);
+}
+
+html {
+  color-scheme: dark;
+  background-color: var(--color-paper);
+  color: var(--color-ink-2);
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100%;
+  width: 100%;
+  background-color: var(--color-paper);
+  color: var(--color-ink-2);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--color-accent-text);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  transition: none;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.display-lockup {
+  line-height: var(--lh-tight);
+}
+
+.display-lockup > span {
+  display: block;
+  white-space: nowrap;
+}
+
+@keyframes manifesto-wipe {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .display-wipe {
+    animation: manifesto-wipe 440ms var(--ease-out) both;
+  }
+}
+
+.btn-press {
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    background-color var(--duration-ui) var(--ease-out),
+    border-color var(--duration-ui) var(--ease-out),
+    color var(--duration-ui) var(--ease-out);
+}
+
+.btn-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn-press:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* Hairline isometric SVG styling driven purely by tokens */
+.hl-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.hl-svg path,
+.hl-svg polygon,
+.hl-svg rect,
+.hl-svg circle,
+.hl-svg ellipse,
+.hl-svg line {
+  fill: var(--hairline-plate);
+  stroke: var(--hairline-mid);
+  stroke-width: var(--hairline-stroke);
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: stroke var(--duration-ui) var(--ease-out);
+}
+
+.hl-svg .sil {
+  stroke: var(--hairline-ink);
+}
+
+.hl-svg .hi {
+  stroke: var(--hairline-hi);
+}
+
+.hl-svg .lo {
+  stroke: var(--hairline-lo);
+}
+
+.hl-svg .nf {
+  fill: none;
+}
+
+.hl-svg .fo {
+  stroke: none;
+}
+
+.hl-svg .dash {
+  stroke-dasharray: 2 3;
+}
+
+.hl-svg .dot {
+  stroke: none;
+  fill: var(--hairline-hi);
+  transition: fill var(--duration-ui) var(--ease-out);
+}
+
+.hl-svg .dot.m {
+  fill: var(--hairline-edge);
+}
+
+.hl-svg .dot.off {
+  fill: var(--hairline-lo);
+}
+
+.hl-svg .ghost path {
+  fill: none;
+  stroke: var(--hairline-lo);
+}
+
+/* Manifesto kinetic ticker */
+@keyframes manifesto-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.manifesto-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: manifesto-marquee 32s linear infinite;
+}
+
+.manifesto-marquee:hover .manifesto-marquee-track,
+.manifesto-marquee:focus-within .manifesto-marquee-track,
+.manifesto-marquee[data-paused="true"] .manifesto-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn-press {
+    transition:
+      background-color var(--duration-ui) ease,
+      border-color var(--duration-ui) ease,
+      color var(--duration-ui) ease;
+  }
+
+  .btn-press:active:not(:disabled) {
+    transform: none;
+  }
+
+  .manifesto-marquee-track {
+    animation: none;
+  }
+
+  .hl-svg path,
+  .hl-svg polygon,
+  .hl-svg rect,
+  .hl-svg circle,
+  .hl-svg ellipse,
+  .hl-svg line,
+  .hl-svg .dot {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-rule: oklch(48% 0.014 60);
+    --color-muted: oklch(74% 0.016 65);
+  }
+}

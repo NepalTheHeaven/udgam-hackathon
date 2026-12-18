@@ -1,0 +1,598 @@
+/**
+ * UDGAM National Level Hackathon — Modular Single Source of Truth Configuration
+ *
+ * HOW ORGANIZERS UPDATE TBA SECTIONS IN ONE EDIT:
+ * Every revealable section (`theme`, each entry in `tracks`, `venue`, `dates`, `prizes`,
+ * `sponsors`) carries a `status: 'TBA' | 'ANNOUNCED'` flag.
+ *
+ * To announce any item once finalized by Birendra IT Club:
+ * 1. Change `status: 'TBA'` -> `status: 'ANNOUNCED'` on that section (or individual track).
+ * 2. Replace the placeholder title/label/copy fields in the same object with the official details.
+ * 3. Save this file — all UI sections, badges, registration track options, and notices update
+ *    automatically with zero component edits required.
+ *
+ * Example (unlocking Theme):
+ *   theme: {
+ *     status: 'ANNOUNCED',
+ *     title: 'Digital Nepal: Resilient Systems',
+ *     subtitle: '...',
+ *     ...
+ *   }
+ */
+
+export type TbaStatus = 'TBA' | 'ANNOUNCED';
+
+export type TimelineStageStatus = 'OPEN' | 'TBA' | 'UPCOMING';
+
+export type TrackAccentToken = 'primary' | 'amber' | 'cyan';
+
+export type TrackIconName =
+  | 'Sparkles'
+  | 'Cpu'
+  | 'Globe'
+  | 'ShieldCheck'
+  | 'Layers'
+  | 'Compass';
+
+export type HackathonTrackId =
+  | 'track-01'
+  | 'track-02'
+  | 'track-03'
+  | 'track-04'
+  | 'track-05'
+  | 'track-06';
+
+export type HackathonTrackCode = '01' | '02' | '03' | '04' | '05' | '06';
+
+export interface HackathonEventInfo {
+  name: string;
+  shortName: string;
+  tagline: string;
+  edition: string;
+  organizer: string;
+  institution: string;
+  locationShort: string;
+  instagramHandle: string;
+  instagramUrl: string;
+  email: string;
+}
+
+export interface HackathonThemeConfig {
+  status: TbaStatus;
+  title: string;
+  subtitle: string;
+  description: string;
+  teaserNote: string;
+  revealBadge: string;
+  highlights: string[];
+}
+
+export interface HackathonTrack {
+  id: HackathonTrackId;
+  code: HackathonTrackCode;
+  status: TbaStatus;
+  title: string;
+  shortTeaser: string;
+  description: string;
+  accentToken: TrackAccentToken;
+  iconName: TrackIconName;
+  problemStatements: string[];
+  tags: string[];
+}
+
+export interface HackathonVenueConfig {
+  status: TbaStatus;
+  displayLabel: string;
+  venueName: string;
+  campus: string;
+  city: string;
+  country: string;
+  address: string;
+  mapUrl: string | null;
+  logisticsNote: string;
+}
+
+export interface HackathonDatesConfig {
+  status: TbaStatus;
+  displayLabel: string;
+  registrationWindow: string;
+  eventDates: string;
+  durationLabel: string;
+  timezone: string;
+}
+
+export interface PrizeTier {
+  id: string;
+  rankLabel: string;
+  title: string;
+  rewardLabel: string;
+  perks: string[];
+  accentToken: TrackAccentToken;
+}
+
+export interface HackathonPrizesConfig {
+  status: TbaStatus;
+  totalPoolLabel: string;
+  note: string;
+  tiers: PrizeTier[];
+}
+
+export interface SponsorPartner {
+  name: string;
+  logoUrl?: string;
+  websiteUrl?: string;
+}
+
+export interface SponsorTier {
+  id: string;
+  tierName: string;
+  status: TbaStatus;
+  description: string;
+  partners: SponsorPartner[];
+}
+
+export interface HackathonSponsorsConfig {
+  status: TbaStatus;
+  prospectusEmail: string;
+  callToAction: string;
+  tiers: SponsorTier[];
+}
+
+export interface TimelineStage {
+  id: string;
+  stepNumber: string;
+  title: string;
+  dateLabel: string;
+  description: string;
+  status: TimelineStageStatus;
+}
+
+export interface HackathonRegistrationConfig {
+  isOpen: boolean;
+  minTeamSize: number;
+  maxTeamSize: number;
+  defaultTrackOption: string;
+  allowedTeamSizes: readonly number[];
+  participantNote: string;
+}
+
+export interface HackathonFaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export interface HackathonConfig {
+  event: HackathonEventInfo;
+  theme: HackathonThemeConfig;
+  tracks: HackathonTrack[];
+  venue: HackathonVenueConfig;
+  dates: HackathonDatesConfig;
+  prizes: HackathonPrizesConfig;
+  sponsors: HackathonSponsorsConfig;
+  timeline: TimelineStage[];
+  registration: HackathonRegistrationConfig;
+  faqs: HackathonFaqItem[];
+}
+
+export const hackathonConfig: HackathonConfig = {
+  event: {
+    name: 'UDGAM National Level Hackathon',
+    shortName: 'UDGAM',
+    tagline: 'Where Ideas Rise Into National Impact',
+    edition: 'National Edition',
+    organizer: 'Birendra IT Club',
+    institution: 'Birendra Multiple Campus',
+    locationShort: 'Chitwan, Nepal',
+    instagramHandle: '@birendra_it_club',
+    instagramUrl: 'https://instagram.com/birendra_it_club',
+    email: 'udgamhackathon@gmail.com',
+  },
+
+  theme: {
+    status: 'TBA',
+    title: 'Theme Revealing Soon',
+    subtitle: 'One unifying national challenge — dropping ahead of kickoff.',
+    description:
+      'Our organizing committee at Birendra IT Club is finalizing a problem-first central theme crafted with mentors and industry partners across Nepal. Register your squad early or join the reveal list to receive the announcement first.',
+    teaserNote:
+      'Built to reward practical engineering, clear product thinking, and real-world impact across communities in Nepal.',
+    revealBadge: 'Theme TBA',
+    highlights: [
+      'Problem-first national innovation brief',
+      'Cross-disciplinary judging criteria',
+      'Direct mentorship from industry practitioners',
+    ],
+  },
+
+  tracks: [
+    {
+      id: 'track-01',
+      code: '01',
+      status: 'TBA',
+      title: 'Track 01 — Revealing Soon',
+      shortTeaser: 'Frontier software challenge unlocking with the official theme drop.',
+      description:
+        'Full problem scope, evaluation rubric, and partner prompts for Track 01 will unlock right here when Birendra IT Club publishes the official track brief.',
+      accentToken: 'primary',
+      iconName: 'Sparkles',
+      problemStatements: ['Problem statements unlocking soon'],
+      tags: ['TBA', 'Revealing Soon'],
+    },
+    {
+      id: 'track-02',
+      code: '02',
+      status: 'TBA',
+      title: 'Track 02 — Revealing Soon',
+      shortTeaser: 'Applied systems & automation challenge preparing for launch.',
+      description:
+        'Designed for builders tackling high-leverage technical workflows. Official problem prompts and dataset details will appear here upon reveal.',
+      accentToken: 'amber',
+      iconName: 'Cpu',
+      problemStatements: ['Problem statements unlocking soon'],
+      tags: ['TBA', 'Revealing Soon'],
+    },
+    {
+      id: 'track-03',
+      code: '03',
+      status: 'TBA',
+      title: 'Track 03 — Revealing Soon',
+      shortTeaser: 'Civic, community, and public-impact challenge under curation.',
+      description:
+        'Focused on accessible tools that serve citizens, campuses, and local ecosystems across Nepal. Full track brief drops soon.',
+      accentToken: 'cyan',
+      iconName: 'Globe',
+      problemStatements: ['Problem statements unlocking soon'],
+      tags: ['TBA', 'Revealing Soon'],
+    },
+    {
+      id: 'track-04',
+      code: '04',
+      status: 'TBA',
+      title: 'Track 04 — Revealing Soon',
+      shortTeaser: 'Trust, resilience, and digital infrastructure challenge in review.',
+      description:
+        'Exploring dependable engineering, security, and scalable architecture. Detailed prompts and mentor office hours will be announced soon.',
+      accentToken: 'primary',
+      iconName: 'ShieldCheck',
+      problemStatements: ['Problem statements unlocking soon'],
+      tags: ['TBA', 'Revealing Soon'],
+    },
+    {
+      id: 'track-05',
+      code: '05',
+      status: 'TBA',
+      title: 'Track 05 — Revealing Soon',
+      shortTeaser: 'Connected products & developer ecosystem challenge coming shortly.',
+      description:
+        'Built for teams shipping clean user experiences, APIs, and cross-platform tools. Track requirements will unlock ahead of shortlisting.',
+      accentToken: 'amber',
+      iconName: 'Layers',
+      problemStatements: ['Problem statements unlocking soon'],
+      tags: ['TBA', 'Revealing Soon'],
+    },
+    {
+      id: 'track-06',
+      code: '06',
+      status: 'TBA',
+      title: 'Track 06 — Revealing Soon',
+      shortTeaser: 'Open innovation wildcard track — details dropping soon.',
+      description:
+        'A flexible canvas for ambitious ideas that bridge disciplines or introduce bold original prototypes. Full guidelines reveal soon.',
+      accentToken: 'cyan',
+      iconName: 'Compass',
+      problemStatements: ['Problem statements unlocking soon'],
+      tags: ['TBA', 'Revealing Soon'],
+    },
+  ],
+
+  venue: {
+    status: 'TBA',
+    displayLabel: 'To Be Announced — Chitwan, Nepal',
+    venueName: 'To Be Announced',
+    campus: 'Birendra Multiple Campus',
+    city: 'Chitwan',
+    country: 'Nepal',
+    address: 'Bharatpur, Chitwan, Nepal (Exact hall & reporting gate TBA)',
+    mapUrl: null,
+    logisticsNote:
+      'UDGAM will be hosted in Chitwan, Nepal under the banner of Birendra IT Club, Birendra Multiple Campus. Exact venue hall, check-in desk, and outstation travel guidance will be shared with registered teams and subscribers upon reveal.',
+  },
+
+  dates: {
+    status: 'TBA',
+    displayLabel: 'Dates Revealing Soon',
+    registrationWindow: 'Early Registration Open Now — Closing Date TBA',
+    eventDates: 'To Be Announced (Chitwan, Nepal)',
+    durationLabel: 'Multi-day National Build Sprint (Duration TBA)',
+    timezone: 'Asia/Kathmandu (NPT)',
+  },
+
+  prizes: {
+    status: 'TBA',
+    totalPoolLabel: 'Prize Pool Revealing Soon',
+    note: 'Cash awards, sponsor bounties, mentorship fellowships, and recognition certificates are being finalized. Exact amounts will unlock before the track drop.',
+    tiers: [
+      {
+        id: 'grand-winner',
+        rankLabel: '01 / GRAND WINNER',
+        title: 'National Champion',
+        rewardLabel: 'Prize Revealing Soon',
+        perks: [
+          'Grand cash prize (amount TBA)',
+          'Winner trophy & national recognition',
+          'Partner perks & mentorship opportunities',
+        ],
+        accentToken: 'primary',
+      },
+      {
+        id: 'first-runner-up',
+        rankLabel: '02 / 1ST RUNNER-UP',
+        title: 'First Runner-Up',
+        rewardLabel: 'Prize Revealing Soon',
+        perks: [
+          'Runner-up cash award (amount TBA)',
+          'Official merit certificates & hardware/cloud credits',
+        ],
+        accentToken: 'amber',
+      },
+      {
+        id: 'second-runner-up',
+        rankLabel: '03 / 2ND RUNNER-UP',
+        title: 'Second Runner-Up',
+        rewardLabel: 'Prize Revealing Soon',
+        perks: [
+          'Second runner-up cash award (amount TBA)',
+          'Official merit certificates & partner swags',
+        ],
+        accentToken: 'cyan',
+      },
+      {
+        id: 'track-excellence',
+        rankLabel: '04 / TRACK WINNERS',
+        title: 'Track Excellence Awards',
+        rewardLabel: 'Bounties Revealing Soon',
+        perks: [
+          'Category recognition across official hackathon tracks',
+          'Sponsor-backed technical bounties (TBA)',
+        ],
+        accentToken: 'amber',
+      },
+      {
+        id: 'special-jury',
+        rankLabel: '05 / JURY HONORS',
+        title: 'Special Jury Awards',
+        rewardLabel: 'Honors Revealing Soon',
+        perks: [
+          'Best UI/UX Craft, Best Hardware/Systems Hack & Emerging Team honors',
+        ],
+        accentToken: 'cyan',
+      },
+    ],
+  },
+
+  sponsors: {
+    status: 'TBA',
+    prospectusEmail: 'udgamhackathon@gmail.com',
+    callToAction:
+      'Partner with Birendra IT Club to empower student builders from across Nepal. Reach out to request the UDGAM National Sponsorship Prospectus.',
+    tiers: [
+      {
+        id: 'title',
+        tierName: 'Title Partner',
+        status: 'TBA',
+        description: 'Lead national partner powering UDGAM across all tracks and main stage.',
+        partners: [],
+      },
+      {
+        id: 'platinum',
+        tierName: 'Platinum Partners',
+        status: 'TBA',
+        description: 'Premier technology and ecosystem sponsors supporting prizes and mentorship.',
+        partners: [],
+      },
+      {
+        id: 'gold',
+        tierName: 'Gold Partners',
+        status: 'TBA',
+        description: 'Track and infrastructure partners backing developer tools and workshops.',
+        partners: [],
+      },
+      {
+        id: 'community',
+        tierName: 'Community & Campus Partners',
+        status: 'TBA',
+        description: 'Tech communities, student clubs, and media partners spreading the word nationwide.',
+        partners: [],
+      },
+    ],
+  },
+
+  timeline: [
+    {
+      id: 'registration-opens',
+      stepNumber: '01',
+      title: 'Registration Opens',
+      dateLabel: 'Live Now',
+      description:
+        'Teams of 2–4 builders can lock in their early registration now, even while tracks and theme remain under wraps.',
+      status: 'OPEN',
+    },
+    {
+      id: 'theme-tracks-drop',
+      stepNumber: '02',
+      title: 'Theme & Tracks Drop',
+      dateLabel: 'TBA',
+      description:
+        'Official central theme and all 6 problem tracks unlock on the site and via email alerts to registered teams and subscribers.',
+      status: 'TBA',
+    },
+    {
+      id: 'venue-schedule-reveal',
+      stepNumber: '03',
+      title: 'Venue & Schedule Reveal',
+      dateLabel: 'TBA',
+      description:
+        'Exact Chitwan venue hall, official event dates, check-in window, and reporting logistics go live.',
+      status: 'TBA',
+    },
+    {
+      id: 'shortlist-confirmation',
+      stepNumber: '04',
+      title: 'Shortlist & Confirmation',
+      dateLabel: 'TBA',
+      description:
+        'Selected squads receive official confirmation, track alignment options, and pre-hackathon onboarding instructions.',
+      status: 'UPCOMING',
+    },
+    {
+      id: 'hackathon-kickoff',
+      stepNumber: '05',
+      title: 'Hackathon Kickoff & Build',
+      dateLabel: 'TBA',
+      description:
+        'Opening ceremony in Chitwan, mentor check-ins, midnight build energy, and working prototype submissions.',
+      status: 'UPCOMING',
+    },
+    {
+      id: 'final-pitch-awards',
+      stepNumber: '06',
+      title: 'Final Pitch & Awards',
+      dateLabel: 'TBA',
+      description:
+        'Live demos before the national judging panel, prize announcements, and closing celebration with Birendra IT Club.',
+      status: 'UPCOMING',
+    },
+  ],
+
+  registration: {
+    isOpen: true,
+    minTeamSize: 2,
+    maxTeamSize: 4,
+    defaultTrackOption: 'Decide Later / TBA',
+    allowedTeamSizes: [2, 3, 4],
+    participantNote:
+      'Because official tracks are still TBA, you can select "Decide Later / TBA" today and finalize your track preference once the 6 tracks drop.',
+  },
+
+  faqs: [
+    {
+      id: 'faq-eligibility',
+      question: 'Who is eligible to participate in UDGAM National Level Hackathon?',
+      answer:
+        'Students and builders enrolled in colleges or universities across Nepal are welcome to apply. Cross-college teams are also encouraged as long as all members meet the team size and verification guidelines shared upon confirmation.',
+    },
+    {
+      id: 'faq-team-size',
+      question: 'What is the allowed team size?',
+      answer:
+        'Each squad must have 2 to 4 members, including one designated Team Leader. Solo registrations and teams larger than 4 members are not accepted in this edition.',
+    },
+    {
+      id: 'faq-tba-items',
+      question: 'Why are the theme, tracks, venue, and exact dates marked TBA?',
+      answer:
+        'Early registration is open so ambitious teams can secure their spot ahead of the rush. Birendra IT Club is finalizing partner problem statements and Chitwan venue logistics—every TBA section will unlock simultaneously on this site and via email alerts.',
+    },
+    {
+      id: 'faq-track-selection',
+      question: 'How do I choose a track during registration if tracks are still TBA?',
+      answer:
+        'Simply keep the default "Decide Later / TBA" option when submitting your team. Once the 6 official tracks are announced, registered teams will be notified with instructions to lock in or update their preferred track.',
+    },
+    {
+      id: 'faq-notify-alerts',
+      question: 'How will I get notified when the theme, tracks, or venue are revealed?',
+      answer:
+        'Registered team members and anyone who signs up in the "Notify Me" section receive direct email updates as soon as Theme, Tracks, Venue, and Dates flip from TBA to Announced. You can also follow @birendra_it_club on Instagram.',
+    },
+    {
+      id: 'faq-registration-edits',
+      question: 'Can we update our team details or swap a member after registering?',
+      answer:
+        'Yes. Before the final shortlist lock, your Team Leader can email udgamhackathon@gmail.com with your registered team name and requested changes, and our organizing desk will help verify and update your roster.',
+    },
+    {
+      id: 'faq-location',
+      question: 'Where will the hackathon take place?',
+      answer:
+        'UDGAM is hosted in Chitwan, Nepal, organized by Birendra IT Club of Birendra Multiple Campus. The exact auditorium/venue address and travel notes will be published on the Venue section as soon as finalized.',
+    },
+    {
+      id: 'faq-contact',
+      question: 'How can we contact Birendra IT Club for queries or sponsorships?',
+      answer:
+        'Write to us anytime at udgamhackathon@gmail.com for participant queries, campus outreach, or sponsorship inquiries, or message @birendra_it_club on Instagram.',
+    },
+  ],
+};
+
+/**
+ * Type guard checking whether a section or track is still in To-Be-Announced state.
+ */
+export function isTba(status: TbaStatus): status is 'TBA' {
+  return status === 'TBA';
+}
+
+/**
+ * Type guard checking whether a section or track has been officially announced.
+ */
+export function isAnnounced(status: TbaStatus): status is 'ANNOUNCED' {
+  return status === 'ANNOUNCED';
+}
+
+/**
+ * Returns all tracks that have been officially announced.
+ */
+export function getAnnouncedTracks(
+  config: HackathonConfig = hackathonConfig,
+): HackathonTrack[] {
+  return config.tracks.filter((track) => isAnnounced(track.status));
+}
+
+/**
+ * Returns true if at least one track has flipped to ANNOUNCED.
+ */
+export function hasAnnouncedTracks(
+  config: HackathonConfig = hackathonConfig,
+): boolean {
+  return config.tracks.some((track) => isAnnounced(track.status));
+}
+
+/**
+ * Looks up a single track by its canonical ID (`track-01`..`track-06`).
+ */
+export function getTrackById(
+  id: HackathonTrackId,
+  config: HackathonConfig = hackathonConfig,
+): HackathonTrack | undefined {
+  return config.tracks.find((track) => track.id === id);
+}
+
+/**
+ * Builds the track preference options for RegistrationForm.
+ * Always keeps `defaultTrackOption` ("Decide Later / TBA") first, followed by
+ * any tracks that have been officially announced.
+ */
+export function getRegistrationTrackOptions(
+  config: HackathonConfig = hackathonConfig,
+): string[] {
+  const announcedTitles = getAnnouncedTracks(config).map(
+    (track) => `${track.code} — ${track.title}`,
+  );
+  return [config.registration.defaultTrackOption, ...announcedTitles];
+}
+
+/**
+ * Summarizes which core event modules are still TBA vs announced.
+ */
+export function getRevealStatusSummary(config: HackathonConfig = hackathonConfig) {
+  return {
+    theme: config.theme.status,
+    tracks: hasAnnouncedTracks(config) ? ('ANNOUNCED' as const) : ('TBA' as const),
+    venue: config.venue.status,
+    dates: config.dates.status,
+    prizes: config.prizes.status,
+    sponsors: config.sponsors.status,
+  };
+}
